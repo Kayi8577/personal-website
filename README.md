@@ -2,6 +2,15 @@
 
 This is Jackie Liu’s static personal website. Open `index.html` locally to preview it. The site needs no install, build, sign-in or server-side code.
 
+## Billing queue preview
+
+Open the Billing queue under Explore the tools, or use the #billing-demo fragment. This fictional exercise is entirely local. It uses no service, account, member details, live data or storage. Use Start batch, check the mock portal at invoice 35 and make a decision. You can hold the invoice for review. After resolving it, choose Try other outcome to switch the simulated result. Reset returns to the initial scene.
+
+Use Tab to move between controls, Enter or Space to activate a button and the arrow keys to move between cases. The scene follows the device’s reduced motion preference. Reduce motion also lets you skip animations manually.
+
+- `billing.css` styles the interactive example and its two color schemes.
+- `billing.js` animates the inline SVG, controls the fictional outcomes and announces decisions to screen readers.
+
 ## GitHub Pages
 
 1. Extract the ZIP. Copy its contents, including `.nojekyll`, into the root of a repository named `personal-website`. Keep `index.html` at the top level.

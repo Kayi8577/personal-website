@@ -101,8 +101,9 @@ function show(i){
 options.forEach((b,i)=>{
  b.addEventListener('click',()=>show(i));
  b.addEventListener('keydown',e=>{
-  const move={ArrowLeft:-1,ArrowRight:1,ArrowDown:1,ArrowUp:-1}[e.key];
-  if(!move)return;
+  const step=matchMedia('(max-width:720px)').matches ? 2 : 1;
+  const move={ArrowLeft:-1,ArrowRight:1,ArrowDown:step,ArrowUp:-step,Home:-i,End:options.length-1-i}[e.key];
+  if(move == null)return;
   e.preventDefault();
   const j=(i+options.length+move)%options.length;
   options[j].focus();show(j);

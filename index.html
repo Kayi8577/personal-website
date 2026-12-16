@@ -10,6 +10,7 @@
 <meta property="og:site_name" content="personal-website">
 <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
 <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./billing.css">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="svgdefs"><defs>
@@ -1233,37 +1234,221 @@
    <div class="storytext"><p>I’m on a four-person operations team. In a peak week, we served more than 1,500 New Yorkers across three boroughs.</p>
    <p>I built the Chrome extensions we use to screen referrals and send bills, along with a Python tool to reconcile our records.</p></div>
   </div>
-  <section class="demo" aria-label="Examples from the tools I built">
+  <section class="walkthrough" id="billing-demo" aria-label="Explore the tools">
    <div class="dhead"><span class="over">Explore the tools</span><span class="fine">Fictional records</span></div>
-   <div class="ledger">
-    <div class="setting" role="group" aria-label="Choose a workflow">
-     <button class="choice" aria-pressed="true" aria-controls="case-0">Referral screening</button>
-     <button class="choice" aria-pressed="false" aria-controls="case-1">Billing queue</button>
-     <button class="choice" aria-pressed="false" aria-controls="case-2">Case recovery</button>
-     <button class="choice" aria-pressed="false" aria-controls="case-3">Weekly audit</button>
-    </div>
-    <div class="logwrap" aria-live="polite" aria-atomic="true">
-     <article id="case-0">
+   <div class="setting" role="group" aria-label="Choose a workflow">
+    <button type="button" class="choice" aria-pressed="true" aria-controls="case-1"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 2h11l4 4v12H6ZM16 2v5h5M3 6v15h14M10 10h7m-7 4h4"/></svg>Billing queue</button>
+    <button type="button" class="choice" aria-pressed="false" aria-controls="case-0"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM7.5 11l2.5 2.5 4-5"/></svg>Referral screening</button>
+    <button type="button" class="choice" aria-pressed="false" aria-controls="case-2"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 7V5h6l2 3h10v5M3 10v9h7M21 18a4.5 4.5 0 1 1-1-3M20 12v3h-3"/></svg>Case recovery</button>
+    <button type="button" class="choice" aria-pressed="false" aria-controls="case-3"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M8 15l3 3 5-5"/></svg>Weekly audit</button>
+   </div>
+   <div class="logwrap">
+    <article id="case-1" aria-labelledby="billing-question" data-phase="ready">
+     <div class="question">
+      <h3 id="billing-question">Did the invoice go through?</h3>
+      <div class="scene-options">
+       <button id="b-motion" type="button" aria-pressed="false" title="Skip animation and show each decision immediately"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 8h6M4 12h3M1 16h6M21.5 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM15.5 9v3l2 1"/></svg><span>Reduce motion</span></button>
+       <button id="b-reset" type="button"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg>Reset</button>
+      </div>
+     </div>
+     <div class="playfield">
+      <div class="route-map">
+      <div class="scene-art" aria-hidden="true">
+<svg class="crossing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 304" fill="none" aria-hidden="true">
+ <defs>
+  <clipPath id="b-half"><rect id="b-half-rect" x="570" y="0" width="1000" height="304"/></clipPath>
+  <linearGradient id="b-haze" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="var(--sky)"/><stop offset=".83" stop-color="var(--mist)"/>
+  </linearGradient>
+  <pattern id="b-brick" patternUnits="userSpaceOnUse" width="18" height="8">
+   <path d="M0 0h18M0 4h18M5 4V0M14 4v4" stroke="#753229" stroke-width=".7" opacity=".43"/>
+  </pattern>
+  <pattern id="b-glass" patternUnits="userSpaceOnUse" width="9" height="12">
+   <path d="M3 3h3v6H3z" fill="var(--mist)" opacity=".68"/>
+  </pattern>
+  <pattern id="b-shimmer" patternUnits="userSpaceOnUse" width="242" height="37">
+   <path d="M13 9h21m13 0h42m14 5h19m-85 9h33m22 7h46m21-19h30m28 4h28m-44 14h23M6 32h7" stroke="var(--shine)" opacity=".72" stroke-width="1.6"/>
+   <path d="M35 15h20m24-10h53m-1 19h49m12-7h14m-30 13h12M0 21h24" stroke="var(--bridge)" opacity=".56"/>
+  </pattern>
+  <pattern id="b-docks" patternUnits="userSpaceOnUse" width="32" height="20">
+   <path d="M0 0h32v6H0zM6 5h6v15H6zM17 6l-6 9v-3l4-6" fill="var(--outline)"/>
+   <path d="M9 9v10" stroke="var(--frame)" stroke-width="2"/>
+  </pattern>
+  <g id="b-blocks">
+   <path d="M0 259V134h36v17h22v-46h5v-9h7V79h2v17h9v9h7v48h30v22h45v-12h23v23h14v-8h20v29h9v-16h19v-9h16v23h22v-41h6v-7h8v-15h2v15h6v7h6v46h12v-18h20v21h34v46Z" fill="var(--far)"/>
+   <path d="M0 259V162h21v-8h14v12h17v27h64v-10h25v24h21v-37h27v22h12v-6h14v49h17v-20h16v-8h19v12h29v-18h25v25h38v-8h16v15h17v-9h12v-8h10v28h15v15Z" fill="var(--far2)"/>
+   <path d="M0 158h31v99H0zM163 180h24v69h-24zM205 192h9v60h-9zM249 210h16v41h-16zM292 168h17v26h-17zM297 204h25v49h-25z" fill="url(#b-glass)"/>
+   <path d="M0 258v-83h17v52h82v-16h18v-16h14v6h18v-13h29v52h22v-23h18v13h15v-8h23v32h21v-16h25v11h20v-16h12v10h20v15Z" fill="var(--steel)"/>
+  </g>
+  <g id="b-tank">
+   <path d="M5 25v28m22-28v28M4 31l23 20M28 31 6 51" stroke="var(--outline)" stroke-width="2"/>
+   <path d="M3 10h26v23H3z" fill="var(--clay)"/>
+   <path d="M17 10h12v23H17z" fill="var(--redbrick)"/>
+   <path d="M0 11 16 1l16 10Zm2 5h28v2H2zm0 9h28v2H2zm0 6h28v3H2z" fill="var(--outline)"/>
+   <path d="M8 13v17m4-17v17" stroke="var(--shine)" opacity=".5"/>
+  </g>
+  <g id="b-pylon" fill="var(--bridge)">
+   <path fill-rule="evenodd" d="M0 77V12h2V7h5V4h22v3h5v5h2v65ZM6 73V28q0-6 5-9 5 3 5 9v45Zm14 0V28q0-6 5-9 5 3 5 9v45Z"/>
+   <path d="M18 5V-8m1 1h8l-3 2 3 2h-8" stroke="var(--bridge)" stroke-width="1"/>
+   <path d="M-2 13h40M-2 16h40M3 20v45m15-45v45m15-45v45M2 69h31" stroke="var(--glint)"/>
+  </g>
+  <g id="b-form" stroke="#142f48" stroke-linejoin="round">
+   <path d="M-21-30H9l12 12v48h-42Z" fill="#fffae9" stroke-width="2"/>
+   <path d="M9-30v12h12" fill="#fac6a1" stroke-width="1.7"/>
+   <path d="M-14-19H0" stroke="#df5233" stroke-width="4"/>
+   <path d="M-14 10h28m-28 5h28m-28 5H1" opacity=".63" stroke-width="1.6"/>
+  </g>
+  <g id="b-answer">
+   <circle r="15" fill="var(--ok)" stroke="var(--mist)" stroke-width="2"/>
+   <path d="m-6 0 4 4 8-9" stroke="var(--on-ok)" stroke-width="3.2"/>
+  </g>
+ </defs>
+ <path fill="url(#b-haze)" d="M0 0h1800v260H0z"/>
+ <g id="b-skyline">
+  <g id="b-orb">
+   <circle cy="236" r="51" fill="var(--sun)" class="sol" opacity=".78"/>
+   <path d="M19 200a31 31 0 1 1-36-11 28 28 0 0 0 36 11" class="luna" fill="var(--moon)"/>
+  </g>
+  <path id="b-stars" class="stars" stroke="var(--moon)" stroke-width="1.6" stroke-linecap="round"/>
+  <path id="b-clouds" stroke="var(--paper)" opacity=".7" stroke-linecap="round"/>
+  <g opacity=".82">
+   <use href="#b-blocks"/><use id="b-east" href="#b-blocks"/>
+  </g>
+  <g id="b-bridge" opacity=".77">
+   <path id="b-wires" stroke="var(--bridge)" stroke-width="1.8"/>
+   <path id="b-ropes" stroke="var(--bridge)" stroke-width=".8"/>
+   <use href="#b-pylon" id="b-westpier"/><use href="#b-pylon" id="b-eastpier"/>
+   <path d="M0 239h1800v6H0z" fill="var(--bridge)"/>
+   <path d="M0 242h1800" stroke="var(--glint)" stroke-width="1.6"/>
+  </g>
+  <path fill="var(--river)" d="M0 259h1800v45H0z"/>
+  <path id="b-glow" fill="var(--shine)" fill-opacity=".7" d="M-43 259h86v3h-86zm-13 7h73v2h-73zm34 7h66v3h-66zm-12 11h53v2h-53zm22 8h36v2h-36z"/>
+  <path d="M0 259h1800v45H0z" fill="url(#b-shimmer)"/>
+  <g fill="var(--gull)" id="b-birds"><path d="M0 5q9-5 15 1 5-9 16-6-10 0-15 10Q10 4 0 5m31 12q7-4 12 1 5-7 12-5-8 1-11 9-7-6-13-5"/></g>
+ </g>
+ <g id="b-traffic" stroke-linecap="round" stroke-linejoin="round">
+  <path id="b-out-glow" stroke="var(--paper)" stroke-width="7" opacity=".8"/>
+  <path id="b-out" stroke="var(--route)" stroke-width="3"/>
+  <path id="b-in-glow" stroke="var(--paper)" stroke-width="7" opacity=".8"/>
+  <path id="b-in" stroke="var(--ok)" stroke-width="3" stroke-dasharray="5 8"/>
+  <path id="b-arrows" stroke="var(--route)" stroke-width="3.5"/>
+  <path id="b-return" stroke="var(--ok)" stroke-width="3.5"/>
+ </g>
+ <g id="b-mailroom">
+  <path d="M-50 253H193v28H-50z" fill="url(#b-docks)"/>
+  <path d="M-50 252h245v7H-50z" fill="var(--dark)"/>
+  <path d="M-50 252h245" stroke="var(--outline)" stroke-width="3"/>
+  <use href="#b-tank" transform="translate(10 91) scale(.91)"/>
+  <path d="M-50 137H44v116H-50" fill="var(--redbrick)"/>
+  <path d="M-50 137H44v116H-50" fill="url(#b-brick)"/>
+  <path d="M-50 133h98v7H-50" fill="var(--outline)"/>
+  <path d="M4 151h28v80H4z" fill="url(#b-glass)"/>
+  <g transform="translate(81 91) rotate(-15)">
+   <path d="M-29 0H33v95h-62z" fill="#e3be87" stroke="#132c45" stroke-width="2"/>
+   <path d="M-22 9H4" stroke="#a9482a" stroke-width="6"/>
+  </g>
+  <g transform="translate(83 88) rotate(-4)">
+   <path d="M-24 0H38v90h-62z" fill="#fae7c1" stroke="#132c45" stroke-width="2"/>
+   <path d="M-15 9H6" stroke="#a9482a" stroke-width="5"/>
+  </g>
+  <g transform="translate(73 92) rotate(7)">
+   <path d="M0 0H51l14 14v70H0z" fill="#fff8df" stroke="#132c45" stroke-width="2"/>
+   <path d="M51 0v14h14" fill="#f4c693" stroke="#132c45" stroke-width="2"/>
+   <path d="M9 13h22" stroke="#d6522e" stroke-width="7"/>
+   <path d="M9 26h47M9 32h47M9 38h23" stroke="#416380" stroke-width="2"/>
+  </g>
+  <path d="M32 249v-97l17-17h90l23 16v98Z" fill="var(--medium)" stroke="var(--outline)" stroke-width="3"/>
+  <path d="M34 151l15-16h90l20 16Z" fill="var(--steel)"/>
+  <path d="M136 151v97h26v-97" fill="var(--dark)"/>
+  <path d="M36 156h95v41H36zm0 48h95v40H36z" stroke="var(--outline)" stroke-width="3"/>
+  <path d="M37 157h94m-94 48h94" stroke="var(--steel)" stroke-width="2"/>
+  <path d="M64 167h39v13H64zm0 48h39v13H64z" fill="#e6bd85" stroke="#0f2d48" stroke-width="2"/>
+  <path d="M71 173h25m-25 48h25" stroke="#51473e" stroke-width="2"/>
+  <path d="M78 188h12m-12 47h12" stroke="#ffefd0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M140 163h25v13h-25zm0 33h25v13h-25z" fill="var(--outline)" stroke="var(--steel)" stroke-width="1.5"/>
+  <path d="M24 245h150v7H24z" fill="var(--outline)"/>
+ </g>
+ <g id="b-terminal">
+  <path d="M-193 253H50v28h-243z" fill="url(#b-docks)"/>
+  <path d="M-195 252H40v7h-235z" fill="var(--dark)"/>
+  <path d="M-195 252H40" stroke="var(--outline)" stroke-width="3"/>
+  <path d="M-25 134h70v116h-70z" fill="var(--medium)"/>
+  <path d="M-25 139h70v112h-70z" fill="url(#b-glass)"/>
+  <path d="M-25 134h70" stroke="var(--outline)" stroke-width="6"/>
+  <path d="M-163 247V127h13v-12l52-32 52 32v12h14v120Z" fill="var(--coral)" stroke="var(--outline)" stroke-width="3"/>
+  <path d="M-163 247V127h13v-12l52-32 52 32v12h14v120Z" fill="url(#b-brick)"/>
+  <path d="M-46 115h9l18 16v115h-18V130h-9zM-154 133h11v106h-11zm101 0h11v106h-11z" fill="var(--redbrick)"/>
+  <path d="M-168 129h139m-118-11 49-30 49 30" stroke="var(--outline)" stroke-width="6"/>
+  <path d="M-166 126h134m-114-9 48-30 47 30" stroke="#ffdfac" stroke-width="3"/>
+  <circle cx="-98" cy="112" r="12" fill="#ffe6b5" stroke="var(--outline)" stroke-width="3"/>
+  <path d="M-98 103v9l6 2" stroke="#172e49" stroke-width="2.5"/>
+  <path d="M-136 241v-62a38 38 0 1 1 76 0v62Z" fill="var(--outline)" stroke="#ffce97" stroke-width="4"/>
+  <path d="M-130 179a32 32 0 0 1 64 0Z" fill="var(--windowlight)"/>
+  <path d="M-98 144v35m-23-25 23 25 23-25" stroke="var(--outline)" stroke-width="4"/>
+  <path d="M-130 185h64v53h-64z" fill="var(--medium)"/>
+  <path d="M-127 189h57v12h-57zM-127 206h57v28h-57z" stroke="var(--steel)" stroke-width="1.5"/>
+  <path d="M-132 213h66v9h-66z" fill="var(--outline)"/>
+  <path d="M-164 163h15v13h-15zm0 33h15v13h-15z" fill="var(--outline)" stroke="#ffcb93" stroke-width="1.5"/>
+  <path d="M-165 237h134v12h-134z" fill="var(--redbrick)"/>
+  <path d="M-150 239h104v5h-104zm-9 6h122v5h-122z" fill="#ffce97"/>
+  <path d="M-175 250h154" stroke="var(--outline)" stroke-width="4"/>
+ </g>
+ <g id="b-tokens"></g>
+ <g id="b-break" display="none">
+  <circle r="33" fill="var(--paper)" stroke="var(--route)" stroke-width="2" stroke-dasharray="3 4"/>
+  <circle r="25" fill="#f8b64d" stroke="#102d46" stroke-width="2"/>
+  <path d="M0-15V0l10 6" stroke="#102d46" stroke-linecap="round" stroke-width="4"/>
+ </g>
+ <g id="b-zoom" display="none" stroke="#112d48">
+  <path d="M16 20 40 47" stroke-width="11" stroke-linecap="round"/>
+  <circle r="32" stroke-width="6" fill="#fef3da" fill-opacity=".8"/>
+  <path d="M-19-6q3-10 13-13" stroke="white" stroke-width="6" stroke-linecap="round"/>
+ </g>
+</svg>
+
+       <div class="place-name left-name">Billing queue</div><div class="place-name right-name">Mock portal</div>
+       <div class="way out-label">Invoice</div><div class="way in-label">Confirmation</div>
+       <div class="proof" hidden>
+        <div class="receipt ours"><span>Queue copy</span><b>INV–35</b><i>Timed out</i></div>
+        <div class="receipt theirs"><span>Mock portal</span><b>INV–35</b><i>Received</i></div>
+       </div>
+       <div class="verdict" hidden><span></span><strong></strong></div>
+      </div>
+      <button type="button" id="b-inspect" aria-label="Check portal for invoice 35 in this simulation" hidden><span>Check portal <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></svg></span></button>
+      </div>
+      <div class="tally" aria-hidden="true">
+       <div class="rail-count"><span id="b-count">0</span><span> / 50</span> confirmed</div>
+       <div class="tickets"></div>
+       <span class="fiction-note">Simulation</span>
+      </div>
+      <div class="decision">
+       <div class="brief" role="status" aria-live="polite" aria-atomic="true">
+        <span class="sr-bill" id="b-status"></span>
+        <h4 id="b-head">Send a batch of 50 invoices.</h4>
+        <p id="b-body">Watch for a confirmation on the way back. You’ll decide what to do if one goes missing.</p>
+       </div>
+       <div class="b-actions">
+        <button id="b-main" type="button"><span>Start batch</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        <button id="b-alt" type="button" hidden></button>
+       </div>
+      </div>
+     </div>
+     <noscript><p>In this fictional example, 34 of 50 invoices are confirmed when invoice 35 times out. Check the portal before retrying. Enable JavaScript to try both outcomes.</p></noscript>
+     <div class="b-note"><p>My Node.js tool splits Excel rosters by borough and service date, then reads each file back to verify it. If a submission times out, my Chrome extension saves our place and blocks a retry until we check the portal.</p></div>
+    </article>
+    <article id="case-0" hidden>
       <h3>Is another provider still delivering food?</h3>
       <dl class="evidence"><dt>Case last updated</dt><dd>July 12</dd><dt>Latest invoice</dt><dd>November 5</dd><dt>Next step</dt><dd>Check for overlapping service</dd></dl>
       <p>I found a case marked “last updated in July” with a November invoice. I changed the screening tool to check other providers’ invoices. If it can’t read the billing history, it asks a colleague to review the case.</p>
-     </article>
-     <article id="case-1" hidden>
-      <h3>Did the invoice go through?</h3>
-      <dl class="evidence"><dt>Batch progress</dt><dd>34 of 50 confirmed</dd><dt>Invoice 35</dt><dd>Portal timed out</dd><dt>Next step</dt><dd>Verify before retrying</dd></dl>
-      <p>My Node.js tool splits Excel rosters by borough and service date, then reads each file back to verify it. If a submission times out, my Chrome extension saves our place and blocks a retry until we check the portal.</p>
-     </article>
-     <article id="case-2" hidden>
+     </article><article id="case-2" hidden>
       <h3>What if the authorization runs out?</h3>
       <dl class="evidence"><dt>Original service week</dt><dd>October 12</dd><dt>Authorization</dt><dd>Balance exhausted</dd><dt>Next step</dt><dd>Request staff approval</dd></dl>
       <p>Once staff approve, the tool closes the old case and opens a replacement. It keeps the original service week for rebilling. If it can’t identify exactly one new case, a colleague checks the match.</p>
-     </article>
-     <article id="case-3" hidden>
+     </article><article id="case-3" hidden>
       <h3>Was one delivery billed twice?</h3>
       <dl class="evidence"><dt>Delivery log</dt><dd>One delivery</dd><dt>Billing records</dt><dd>Two networks, same week</dd><dt>Next step</dt><dd>Review both invoices</dd></dl>
       <p>I built a Python tool that matches delivery records with invoices, payments and our billing log. It flags possible duplicates across networks and distinguishes early bills from missing deliveries.</p>
      </article>
-    </div>
    </div>
   </section>
   <div class="technical">
@@ -1454,7 +1639,8 @@ Languages
 Cantonese, Mandarin, English
 </span></div>
   </section>
-<noscript><style>.mode,.local,.setting{display:none!important}.ledger{display:block}.logwrap article[hidden]{display:block!important;margin-top:2rem}</style></noscript>
+<noscript><style>.mode,.local,.setting,.playfield,.scene-options{display:none!important}.ledger{display:block}.logwrap article[hidden]{display:block!important;margin-top:2rem}</style></noscript>
 <script src="./script.js"></script>
+<script src="./billing.js"></script>
 </body>
 </html>
